@@ -8,9 +8,9 @@
 <meta name="description" content="Há mais de 15 anos pensando na sua saúde e bem estar. Musculação e treino completo na Rua Nossa Senhora das Brotas, 347 — Entre Rios de Minas/MG. Monte seu treino e #boravitalizar.">
 <link rel="canonical" href="https://vitacorpus.alquimia-digital.workers.dev/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vitacorpus.alquimia-digital.workers.dev/">
 <meta property="og:title" content="Academia Vita Corpus — #boravitalizar">
 <meta property="og:description" content="Há mais de 15 anos pensando na sua saúde e bem estar. Entre Rios de Minas/MG. Monte seu treino e comece hoje.">
-<meta property="og:url" content="https://vitacorpus.alquimia-digital.workers.dev/">
 <meta property="og:image" content="https://vitacorpus.alquimia-digital.workers.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -50,7 +50,9 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 .serie{height:440vh;position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--black);
   --barw:min(1120px,94vw);--barh:calc(var(--barw)*.5625);--bartop:0svh}
-@media(max-width:899px){.stage{--barw:102vw;--bartop:16svh}}
+/* mobile: quadro maior e mais baixo, pra o texto dos capítulos
+   pousar no canto inferior esquerdo sobre a perna da aluna */
+@media(max-width:899px){.stage{--barw:138vw;--bartop:28svh}}
 /* a barra fotorrealista montando no palco: vídeo das anilhas deslizando
    das laterais e encaixando, em quadros scrubados pelo scroll (canvas) */
 .bar-stage{position:absolute;left:50%;top:var(--bartop);transform:translateX(-50%);
@@ -67,7 +69,11 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 .chapter{position:absolute;left:0;right:0;width:min(1180px,100%);margin-inline:auto;padding-inline:20px;
   bottom:96px;display:none}
 .chapter[data-ch="0"]{bottom:104px}
-@media(max-width:899px){.chapter,.chapter[data-ch="0"]{bottom:130px}}
+/* mobile: bloco ancorado à base do quadro — headline sobre a perna,
+   parágrafo logo abaixo, só sombra nas letras (sem painel), e a
+   faixa de contadores livre no rodapé */
+@media(max-width:899px){.chapter,.chapter[data-ch="0"]{
+  bottom:calc(100svh - var(--bartop) - var(--barh) - 24px)}}
 .chapter.on{display:block;animation:chapIn .45s ease both}
 @keyframes chapIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 .chapter h1,.chapter h2{font-size:clamp(3.4rem,15vw,9.5rem);text-shadow:0 4px 34px rgba(0,0,0,.75)}
@@ -270,7 +276,7 @@ footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;
   <div class="stage">
     <div class="slash" id="stageSlash" aria-hidden="true"></div>
     <div class="bar-stage" aria-hidden="true">
-      <img src="assets/frames/f-000.webp" alt="" fetchpriority="high">
+      <img src="assets/frames/f-001.webp" alt="" fetchpriority="high">
       <canvas id="barCanvas" width="1280" height="720"></canvas>
     </div>
     <div class="tint" aria-hidden="true"></div>
