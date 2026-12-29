@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>Academia Vita Corpus — #boravitalizar · Entre Rios de Minas/MG</title>
 <meta name="description" content="Há mais de 15 anos pensando na sua saúde e bem estar. Musculação e treino completo na Rua Nossa Senhora das Brotas, 347 — Entre Rios de Minas/MG. Monte seu treino e #boravitalizar.">
+<link rel="canonical" href="https://vitacorpus.alquimia-digital.workers.dev/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Academia Vita Corpus — #boravitalizar">
 <meta property="og:description" content="Há mais de 15 anos pensando na sua saúde e bem estar. Entre Rios de Minas/MG. Monte seu treino e comece hoje.">
@@ -13,11 +14,10 @@
 <meta property="og:image" content="https://vitacorpus.alquimia-digital.workers.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vitacorpus.alquimia-digital.workers.dev/assets/og.jpg">
-<link rel="canonical" href="https://vitacorpus.alquimia-digital.workers.dev/">
-<link rel="icon" type="image/png" sizes="180x180" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="512x512" href="assets/favicon.png">
 <style>
 @font-face{font-family:"Anton";src:url("assets/anton.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Archivo";src:url("assets/archivo.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -111,8 +111,11 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime))}
 .stage::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:22%;
   background:linear-gradient(180deg,rgba(5,8,5,.55),transparent)}
-.stage-tag{position:absolute;z-index:3;top:18px;left:20px;font-family:var(--display);text-transform:uppercase;
+.stage-tag{position:absolute;z-index:3;top:18px;left:20px;display:flex;align-items:center;gap:.7rem;
+  font-family:var(--display);text-transform:uppercase;
   font-size:1.05rem;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
+/* logo oficial com a figura branca vazada: o fundo (vídeo/página) aparece nos traços */
+.stage-tag img{width:46px;height:auto;flex:none}
 .stage-tag b{color:var(--green);font-weight:400}
 .stage-tag small{display:block;font-family:var(--body);font-weight:800;letter-spacing:.3em;font-size:.55rem;color:var(--lime)}
 
@@ -240,6 +243,8 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:400;text-transform:uppe
 footer{border-top:1px solid var(--line);padding:2rem 0 calc(2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:600}
 footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;display:inline-block}
+.footer-brand{display:flex;align-items:center;gap:.8rem}
+.footer-brand img{width:42px;height:auto;flex:none}
 
 /* barra fixa mobile */
 .fixed-cta{position:fixed;z-index:50;left:16px;right:16px;
@@ -271,7 +276,10 @@ footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;
     <div class="tint" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
 
-    <div class="stage-tag">Vita <b>Corpus</b><small>Academia</small></div>
+    <div class="stage-tag">
+      <img src="assets/logo-vazada.webp" alt="Logo da Academia Vita Corpus" width="640" height="606">
+      <span>Vita <b>Corpus</b><small>Academia</small></span>
+    </div>
 
     <div class="counters" id="counters" aria-hidden="true">
       <div><b id="kg">20</b><small>kg na barra</small></div>
@@ -541,7 +549,10 @@ footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;
 
 <footer>
   <div class="wrap">
-    <span>Academia Vita Corpus · CREF 001360-PJ/MG</span>
+    <span class="footer-brand">
+      <img src="assets/logo-vazada.webp" alt="" width="640" height="606">
+      <span>Academia Vita Corpus · CREF 001360-PJ/MG</span>
+    </span>
     <span>Rua Nossa Senhora das Brotas, 347 — Entre Rios de Minas/MG</span>
     <a href="https://www.instagram.com/vita_corpus_/" target="_blank" rel="noopener" data-ga-cta="rodape">@vita_corpus_</a>
   </div>
@@ -578,8 +589,12 @@ footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;
      progressiva abaixo carrega o esqueleto primeiro e o resto em
      segundo plano, então a abertura responde sem esperar tudo),
      scrubados pelo scroll. No vídeo, o 1º par desliza e assenta
-     (f-005..020), há uma pausa (f-021..028), o 2º par entra
-     (f-029..043) e o 3º fecha a barra (f-046..058). O tempo foi
+     (f-005..020), há uma pausa (f-021..028) e o 2º par entra
+     (f-029..043) — o vídeo termina com 2 anilhas de cada lado.
+     O 3º par (f-044..058, assentado daí até o f-073) foi composto
+     sobre os quadros finais a partir do recorte da própria anilha
+     do vídeo, deslizando das laterais e encaixando atrás da pilha,
+     pra barra fechar com 3 de cada lado (140kg). O tempo foi
      remapeado pra entrar UM par por capítulo desde a primeira
      rolagem, comprimindo a pausa entre o 1º e o 2º par. */
   var TOTAL_FRAMES = 74;
@@ -659,16 +674,16 @@ footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;
 
   /* progresso da rolagem -> quadro do vídeo, um par de anilhas por
      capítulo. A pausa do vídeo com 1 par assentado (f-021..028) é
-     comprimida na fronteira AQUECE->CARREGA: o lerp atravessa os
+     comprimida na fronteira AQUECE->CARGA: o lerp atravessa os
      quadros da pausa rápido, sem salto nem trecho morto de rolagem. */
   function frameForProgress(p){
     function seg(a, b, from, to){ return from + clamp((p - a) / (b - a), 0, 1) * (to - from); }
     if(p < 0.16) return seg(0,    0.16, 0, 5);      /* hero: aluna com a barra vazia, 1º par a caminho */
     if(p < 0.36) return seg(0.16, 0.36, 5, 20);     /* AQUECE: 1º par desliza das laterais e encaixa */
-    if(p < 0.56) return seg(0.36, 0.56, 29, 43);    /* CARREGA: 2º par entra e assenta atrás do 1º */
-    if(p < 0.74) return seg(0.56, 0.74, 46, 58);    /* REPETE: 3º par fecha a barra */
+    if(p < 0.56) return seg(0.36, 0.56, 29, 43);    /* CARGA: 2º par entra e assenta atrás do 1º */
+    if(p < 0.74) return seg(0.56, 0.74, 46, 58);    /* REPETE: 3º par desliza e fecha a barra (3 de cada lado) */
     if(p < 0.90) return seg(0.74, 0.90, 58, 67);    /* EVOLUI: barra cheia, ela sustenta o peso */
-    return seg(0.90, 1, 67, TOTAL_FRAMES - 1);       /* #BORAVITALIZAR: barra cheia */
+    return seg(0.90, 1, 67, TOTAL_FRAMES - 1);       /* #BORAVITALIZAR: barra cheia, 3 anilhas de cada lado */
   }
 
   function render(){
@@ -695,7 +710,7 @@ footer a{color:var(--lime);text-decoration:none;font-weight:800;padding:.4rem 0;
     counters.classList.toggle('show', training);
 
     /* contadores sobem com a rolagem — kg acompanha a anilha de cada
-       capítulo: 20 vazia -> 60 no AQUECE -> 100 no CARREGA -> 140 no REPETE */
+       capítulo: 20 vazia -> 60 no AQUECE -> 100 no CARGA -> 140 no REPETE */
     function segKg(a, b, from, to){
       return from + clamp((p - a) / (b - a), 0, 1) * (to - from);
     }
